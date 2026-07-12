@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartCredit Command Center</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --blue-deep: #1e3a8a;
+      --blue-main: #2563eb;
+      --blue-light: #3b82f6;
+      --yellow-main: #facc15;
+      --yellow-soft: #fcd34d;
+      --text-main: #f9fafb;
+      --text-soft: #e5e7eb;
+      --bg-dark: #020617;
+      --bg-section: #0f172a;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e3a8a 0%, #020617 60%, #000000 100%);
+      color: var(--text-main);
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      padding-top: 70px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* FLOATING CTA BAR */
+    .floating-cta {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(37,99,235,0.95), rgba(250,204,21,0.95));
+      padding: 12px 0;
+      text-align: center;
+      z-index: 9999;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .floating-cta-btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #020617;
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-cta-btn:hover {
+      background: var(--blue-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(250,204,21,0.85), 0 0 28px rgba(37,99,235,0.75);
+    }
+
+    .floating-cta-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(250,204,21,0.45), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: scale(0.6);
+    }
+
+    .floating-cta-btn:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--yellow-main);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .hero {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(250,204,21,0.25));
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+    }
+
+    .hero-title span {
+      color: var(--yellow-main);
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-main), var(--yellow-main));
+      color: #020617;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 18px rgba(250,204,21,0.85), 0 0 28px rgba(37,99,235,0.75);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(250,204,21,0.45), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: scale(0.6);
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .section {
+      background: var(--bg-section);
+      padding: 24px;
+      border-radius: 16px;
+      margin-top: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--yellow-main);
+    }
+
+    .question {
+      color: var(--yellow-main);
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .question span {
+      color: var(--text-main);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+    }
+
+    .disclosure {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING CTA BAR -->
+  <div class="floating-cta">
+    <a href="https://www.smartcredit.com/?PID=19748" class="floating-cta-btn">
+      Start Tracking Your Credit with SmartCredit
+    </a>
+  </div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div>
+      <div class="brand">SmartCredit Command Center</div>
+      <div class="tagline">Track Your Credit · Protect Your Identity · Unlock Your Future</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1 class="hero-title">
+        Build Your <span>Credit</span>, Protect Your <span>Identity</span>, Unlock More <span>Opportunities</span>.
+      </h1>
+
+      <p class="hero-sub">
+        SmartCredit helps you understand, track, and improve your credit so you can qualify for better loans,
+        apartments, cars, business funding, and more. This page gives you simple, clear steps to build your
+        credit and shows how SmartCredit keeps you informed every day.
+      </p>
+
+      <!-- AFFILIATE LINK #1 UNDER TOP PARAGRAPH -->
+      <div style="margin-top:18px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          Visit SmartCredit & See Your Credit Dashboard
+        </a>
+      </div>
+
+      <h3 style="margin-top:24px; color:var(--yellow-main); font-size:1.1rem;">
+        Ask yourself these questions…
+      </h3>
+
+      <div class="question">
+        • <span>Do you know your current credit score right now?</span>
+      </div>
+      <div class="question">
+        • <span>Do you know what is helping or hurting your score?</span>
+      </div>
+      <div class="question">
+        • <span>Do you have alerts if something changes on your credit report?</span>
+      </div>
+    </div>
+
+    <!-- SECTION: Why Credit Matters -->
+    <div class="section">
+      <div class="section-title">Why Your Credit Score Matters</div>
+
+      <p>Your credit score is a key that unlocks or blocks opportunities. A stronger score can help you:</p>
+
+      <p><strong style="color:var(--yellow-main);">Get Better Loan Rates:</strong> Lower interest on personal, auto, and home loans.</p>
+      <p><strong style="color:var(--yellow-main);">Qualify for Apartments:</strong> Landlords often check your credit.</p>
+      <p><strong style="color:var(--yellow-main);">Access Business Funding:</strong> Lenders look at both personal and business credit.</p>
+      <p><strong style="color:var(--yellow-main);">Get Approved for Credit Cards:</strong> More options and better rewards.</p>
+      <p><strong style="color:var(--yellow-main);">Protect Your Identity:</strong> Unusual activity can show up on your reports.</p>
+
+      <div style="margin-top:20px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          See How SmartCredit Helps You Build Credit
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION: How to Build Credit -->
+    <div class="section">
+      <div class="section-title">Simple Steps to Build Your Credit</div>
+
+      <p>Building credit doesn’t have to be complicated. Focus on a few key habits:</p>
+
+      <p><strong style="color:var(--yellow-main);">1. Pay On Time:</strong> Set reminders or auto‑pay so you never miss due dates.</p>
+      <p><strong style="color:var(--yellow-main);">2. Keep Balances Low:</strong> Aim to use less than 30% of your available credit.</p>
+      <p><strong style="color:var(--yellow-main);">3. Avoid Too Many New Accounts:</strong> Each hard inquiry can lower your score.</p>
+      <p><strong style="color:var(--yellow-main);">4. Keep Old Accounts Open:</strong> Longer credit history helps your score.</p>
+      <p><strong style="color:var(--yellow-main);">5. Check Your Reports Regularly:</strong> Catch errors or fraud early.</p>
+
+      <div style="margin-top:20px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          Use SmartCredit to Track These Habits
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION: SmartCredit Features -->
+    <div class="section">
+      <div class="section-title">SmartCredit Features: Your Credit, All in One Place</div>
+
+      <p>SmartCredit gives you a clear, easy‑to‑use dashboard so you can see your credit and take action.</p>
+
+      <p><strong style="color:var(--yellow-main);">Daily Credit Score Tracking:</strong> See how your score changes over time.</p>
+      <p><strong style="color:var(--yellow-main);">Credit Report Monitoring:</strong> Watch for new accounts, inquiries, and changes.</p>
+      <p><strong style="color:var(--yellow-main);">Score Factors Breakdown:</strong> Understand what is helping or hurting your score.</p>
+      <p><strong style="color:var(--yellow-main);">Alerts & Notifications:</strong> Get notified when something important changes.</p>
+      <p><strong style="color:var(--yellow-main);">Identity Protection Tools:</strong> Monitor for signs of identity theft.</p>
+      <p><strong style="color:var(--yellow-main);">Actionable Recommendations:</strong> Simple steps you can take to improve your score.</p>
+
+      <div style="margin-top:20px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          Explore All SmartCredit Features
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION: How SmartCredit Tracks Your Score -->
+    <div class="section">
+      <div class="section-title">How SmartCredit Tracks Your Credit Score</div>
+
+      <p>SmartCredit connects to your credit data and turns it into a clear, understandable view of your financial profile.</p>
+
+      <p><strong style="color:var(--yellow-main);">Real‑Time Updates:</strong> Your score and key changes are updated regularly.</p>
+      <p><strong style="color:var(--yellow-main);">Visual Score History:</strong> See how your score moves over weeks and months.</p>
+      <p><strong style="color:var(--yellow-main);">Event‑Based Alerts:</strong> Get alerts when new accounts, inquiries, or major changes appear.</p>
+      <p><strong style="color:var(--yellow-main);">Impact Insights:</strong> Learn how actions like paying down debt or opening accounts affect your score.</p>
+
+      <div style="margin-top:20px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          See Your Score History in SmartCredit
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION: Use Cases -->
+    <div class="section">
+      <div class="section-title">What Strong Credit Helps You Do</div>
+
+      <p>With better credit and SmartCredit watching your back, you can:</p>
+
+      <p><strong style="color:var(--yellow-main);">Apply for Personal Loans:</strong> For emergencies, debt consolidation, or major purchases.</p>
+      <p><strong style="color:var(--yellow-main);">Qualify for Auto Loans:</strong> Get better rates on vehicles.</p>
+      <p><strong style="color:var(--yellow-main);">Get Approved for Mortgages:</strong> Move closer to owning a home.</p>
+      <p><strong style="color:var(--yellow-main);">Secure Business Funding:</strong> Use your credit to support your business goals.</p>
+      <p><strong style="color:var(--yellow-main);">Rent Apartments with Confidence:</strong> Pass credit checks more easily.</p>
+      <p><strong style="color:var(--yellow-main);">Access Better Credit Cards:</strong> More rewards, better terms.</p>
+
+      <div style="margin-top:20px;">
+        <a href="https://www.smartcredit.com/?PID=19748" class="btn btn-primary">
+          Start Preparing for Your Next Big Move
+        </a>
+      </div>
+    </div>
+
+    <!-- AFFILIATE LINK #2 ABOVE BOTTOM CTA SECTION -->
+    <div class="section" style="text-align:center;">
+      <div class="section-title">Ready to Take Control of Your Credit?</div>
+
+      <p>Knowing your score, watching your reports, and taking small actions consistently can change your financial future.</p>
+
+      <a href="https://www.smartcredit.com/?PID=19748"
+         class="btn btn-primary" style="margin-top:18px;">
+        Join SmartCredit & See Your Credit in One Place
+      </a>
+    </div>
+
+    <!-- FOOTER + DISCLOSURE -->
+    <footer>
+      <div>© 2026 SmartCredit Command Center · All Rights Reserved</div>
+
+      <div class="disclosure">
+        This page contains affiliate recommendations. If you choose to make a purchase, I may receive a commission
+        at no additional cost to you. AI CREATED.
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
